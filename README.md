@@ -16,4 +16,4 @@ The dataset contains detailed orbital and physical parameters of celestial objec
 
 - `orbits.db`: The SQLite database created by `import.py`. It stores all the object data in a structured format, enabling fast querying and filtering by the web application.
 
-- `index.html`: The HTML template for the Flask application. It contains a dynamic form with an input field for each column in the dataset. It also displays search results in a table, handling both the case where no results are found and the case where multiple results match.
+- `templates/index.html`: The HTML template for the Flask application. It contains a dynamic form with an input field for each column in the dataset. It also displays search results in a table, handling both the case where no results are found and the case where multiple results match.

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Object Finder</title>
+</head>
+<body>
+    <h1>Search Objects</h1>
+    <form method="POST">
+        {% for col in ["Object Name","Object Classification","Epoch (TDB)","Orbit Axis (AU)","Orbit Eccentricity",
+                       "Orbit Inclination (deg)","Perihelion Argument (deg)","Node Longitude (deg)","Mean Anomoly (deg)",
+                       "Perihelion Distance (AU)","Aphelion Distance (AU)","Orbital Period (yr)",
+                       "Minimum Orbit Intersection Distance (AU)","Orbital Reference","Asteroid Magnitude"] %}
+            <label>{{ col }}:</label>
+            <input type="text" name="{{ col }}"><br>
+        {% endfor %}
+        <br>
+        <input type="submit" value="Search">
+    </form>
+
+    {% if results is not none %}
+        <h2>Results ({{ results|length }})</h2>
+        {% if results|length == 0 %}
+            <p>No matching objects found.</p>
+        {% else %}
+            <table border="1">
+                <tr>
+                    {% for header in results[0].keys() %}
+                        <th>{{ header }}</th>
+                    {% endfor %}
+                </tr>
+                {% for row in results %}
+                    <tr>
+                        {% for value in row %}
+                            <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </table>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
